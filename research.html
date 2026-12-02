@@ -14,55 +14,59 @@
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="theme-color" content="#0b1117">
+  <meta name="theme-color" content="#f6f7f5">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600&amp;family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..600&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=20261029c">
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;family=Jersey+10&amp;family=Silkscreen:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/pixel.css?v=20261202a">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <header class="site-header">
-    <div class="wrap">
-      <a class="brand" href="index.html">
-        <span class="brand-name">Coastal Weather and Climate Extremes Lab</span>
-        <span class="brand-sub">Louisiana State University</span>
+  <header class="topbar">
+    <nav class="px-nav" aria-label="Primary">
+      <a class="mark" href="index.html" aria-label="Coastal Weather and Climate Extremes Lab, home">
+        <svg viewBox="0 0 16 12" aria-hidden="true"><path d="M5 2h4v2h2v1h3v3h2v4H0V8h1V5h2V3h2z" fill="currentColor"/><path d="M11 9h3v3h-3z" fill="#f1c33a"/></svg>
       </a>
-      <nav class="nav" aria-label="Primary">
-        <a href="research.html" aria-current="page">Research</a>
-        <a href="people.html">People</a>
-        <a href="publications.html">Publications</a>
-        <a href="contact.html">Contact</a>
-      </nav>
-    </div>
+      <a href="research.html" aria-current="page">Research</a>
+      <a href="people.html">People</a>
+      <a href="publications.html">Papers</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <p class="px-station" data-live-weather hidden><span class="live-dot" aria-hidden="true"></span><span class="st-id">KBTR</span> Baton Rouge <b data-live-text></b></p>
   </header>
 
   <main id="main">
-    <section class="page-band" aria-labelledby="page-title">
-      <canvas class="chart-layer" data-chart="upper" data-theme="night" data-flow aria-hidden="true"></canvas>
-      <div class="wrap">
-        <h1 id="page-title">The physics of <em>extremes</em></h1>
-        <p class="lede">Our work covers weather and climate dynamics and the hydrological cycle, with an emphasis on extreme precipitation, hurricanes, and other extremes in coastal regions and beyond. We combine observations with climate model simulations to understand the mechanisms behind these events, their response to climate change, and their predictability.</p>
+    <section class="px-head" aria-labelledby="page-title">
+      <canvas data-sky="jet" aria-hidden="true"></canvas>
+      <div class="wrap px-head-text">
+        <p class="px-kicker" data-sky-clear>Research</p>
+        <h1 id="page-title" data-sky-clear>The physics of <span class="storm-word">extremes</span></h1>
+        <p class="lede" data-sky-clear>Our work covers weather and climate dynamics and the hydrological cycle, with an emphasis on extreme precipitation, hurricanes, and other extremes in coastal regions and beyond. We combine observations with climate model simulations to understand the mechanisms behind these events, their response to climate change, and their predictability.</p>
       </div>
-      <p class="band-caption">500-hPa heights in decametres, with a trough and the jet stream shaded by wind speed. Illustrative.</p>
+      <p class="px-head-cap">The jet stream aloft as a model grid sees it, with a trough swinging through. Illustrative.</p>
     </section>
 
     <nav class="toc" aria-label="Research themes">
       <div class="wrap">
-        <a href="#precip">Extreme precipitation</a>
-        <a href="#coastal">Coastal weather extremes</a>
-        <a href="#circulation">Circulation, oceans, and forcing</a>
-        <a href="#predictability">Change and predictability</a>
+        <a href="#precip"><span>01</span>Extreme precipitation</a>
+        <a href="#coastal"><span>02</span>Coastal weather extremes</a>
+        <a href="#circulation"><span>03</span>Circulation, oceans, and forcing</a>
+        <a href="#predictability"><span>04</span>Change and predictability</a>
       </div>
     </nav>
 
-    <section class="r-block" id="precip" aria-labelledby="t-precip">
+    <section class="px-section r-block" id="precip" aria-labelledby="t-precip">
       <div class="wrap r-grid">
-        <figure class="r-figure">
-          <div class="figure-frame" data-schematic="tail" data-label="Schematic of a precipitation intensity distribution, with the extreme tail growing in a warmer climate"></div>
-          <figcaption><span class="fig-label">Fig. 1. Schematic.</span> Extremes sit in the tail of the distribution, so a modest shift in the whole distribution can mean a much larger change in the heaviest events. In this illustration, an 18% shift gives about 2.4 times as many days above the present-day 99th percentile. <span class="fig-note">Conceptual illustration, not data.</span></figcaption>
+        <figure class="r-figure px-panel">
+          <div class="figure-frame px-fig" data-fig="tail" role="img" aria-label="Schematic: a pixel histogram of daily rainfall, present climate against a warmer one, with the extreme tail beyond today's 99th percentile drawn ten times taller"></div>
+          <div class="fig-ctrl">
+            <label class="px-range-label" for="fig-warming">Warm the climate</label>
+            <input class="px-range" id="fig-warming" type="range" min="0" max="4" step="0.1" value="2.5" data-warming>
+            <p class="fig-readout" data-fig-readout aria-live="polite"></p>
+          </div>
+          <figcaption><span class="fig-label">Fig. 1 · Schematic</span> Each falling pixel is a day of rain landing in its intensity bin. Warmer air holds about 7% more water per °C, which stretches every intensity a little but multiplies the rarest days: at 2.5 °C, about 2.3 times as many days pass today’s 99th percentile. The tail is drawn ten times taller so it can be seen. <span class="fig-note">Conceptual illustration, not data.</span></figcaption>
         </figure>
         <div class="r-text">
           <h2 id="t-precip">Extreme precipitation and the hydrological cycle</h2>
@@ -79,11 +83,16 @@
       </div>
     </section>
 
-    <section class="r-block flip section-alt" id="coastal" aria-labelledby="t-coastal">
+    <section class="px-section r-block px-section-tint flip" id="coastal" aria-labelledby="t-coastal">
       <div class="wrap r-grid">
-        <figure class="r-figure">
-          <div class="figure-frame" data-schematic="coast" data-label="Schematic of a Gulf-style coastline: a southerly low-level jet carries moisture onshore, feeding heavy-rain cells, with a tropical cyclone offshore"></div>
-          <figcaption><span class="fig-label">Fig. 2. Schematic.</span> Along a Gulf-style coast, a southerly low-level jet carries moisture onshore and feeds heavy rain. Tropical cyclones are one of several ways the coast meets extreme weather. <span class="fig-note">Conceptual illustration, not data; the coastline is not to scale.</span></figcaption>
+        <figure class="r-figure px-panel">
+          <div class="figure-frame fig-sky" role="img" aria-label="Schematic: a pixel map of the north-central Gulf Coast, with a southerly low-level jet carrying moist air onshore and heavy rain just inland"><canvas data-sky="llj" aria-hidden="true"></canvas></div>
+          <div class="fig-ctrl">
+            <label class="px-range-label" for="fig-llj">Strength of the low-level jet</label>
+            <input class="px-range" id="fig-llj" type="range" min="0" max="1" step="0.01" value="0.7" data-llj>
+            <p class="fig-readout" data-llj-readout aria-live="polite"></p>
+          </div>
+          <figcaption><span class="fig-label">Fig. 2 · Schematic</span> A southerly low-level jet carries moist Gulf air onshore, shown as moving streaks. Where it meets the coast and turns inland, the moisture rains out; a stronger jet brings heavier rain, in purple and gold. <span class="fig-note">The map is real; the flow is illustrative, and the rain area borrows the shape of the August 2016 flood.</span></figcaption>
         </figure>
         <div class="r-text">
           <h2 id="t-coastal">Coastal weather extremes</h2>
@@ -100,11 +109,16 @@
       </div>
     </section>
 
-    <section class="r-block" id="circulation" aria-labelledby="t-circulation">
+    <section class="px-section r-block" id="circulation" aria-labelledby="t-circulation">
       <div class="wrap r-grid">
-        <figure class="r-figure">
-          <div class="figure-frame" data-schematic="circulation" data-label="Schematic of a meandering jet stream with high and low pressure, moisture transport from the ocean, and external forcing"></div>
-          <figcaption><span class="fig-label">Fig. 3. Schematic.</span> External forcing, the meandering jet stream with its ridges and troughs, the storms that travel along it, and moisture drawn from the ocean together organize where and when extremes occur. <span class="fig-note">Conceptual illustration, not data.</span></figcaption>
+        <figure class="r-figure px-panel">
+          <div class="figure-frame px-fig" data-fig="section" role="img" aria-label="Schematic: a slice of the atmosphere from the equator to the pole, with the jet stream, the Hadley cell, the storm track, the tropopause and the ocean, responding to added carbon dioxide"></div>
+          <div class="fig-ctrl">
+            <p class="px-range-label" id="fig-co2-label">Carbon dioxide</p>
+            <div class="seg" role="group" aria-labelledby="fig-co2-label"><button type="button" data-co2="1" aria-pressed="true">×1</button><button type="button" data-co2="2" aria-pressed="false">×2</button><button type="button" data-co2="4" aria-pressed="false">×4</button></div>
+            <p class="fig-readout" data-fig-readout aria-live="polite"></p>
+          </div>
+          <figcaption><span class="fig-label">Fig. 3 · Schematic</span> A slice of the atmosphere from the equator to the pole. Westerly wind is in blue, strongest in the jet’s purple core. Air rises in deep convection over the warm equatorial ocean and sinks near 30°N in the Hadley cell, and storms along the storm track draw moisture up from the ocean. <span class="fig-note">Conceptual illustration, not model output.</span></figcaption>
         </figure>
         <div class="r-text">
           <h2 id="t-circulation">Circulation, oceans, and external forcing</h2>
@@ -121,11 +135,15 @@
       </div>
     </section>
 
-    <section class="r-block flip section-alt" id="predictability" aria-labelledby="t-predictability">
+    <section class="px-section r-block px-section-tint flip" id="predictability" aria-labelledby="t-predictability">
       <div class="wrap r-grid">
-        <figure class="r-figure">
-          <div class="figure-frame" data-schematic="ensemble" data-label="Schematic of an ensemble of climate simulations around a forced signal, with one observed realization"></div>
-          <figcaption><span class="fig-label">Fig. 4. Schematic.</span> An ensemble of simulations spreads around the forced signal; the spread is internal variability. The observed record is only one realization of that variability, which is why a single trend can differ from the forced response. <span class="fig-note">Conceptual illustration, not data.</span></figcaption>
+        <figure class="r-figure px-panel">
+          <div class="figure-frame px-fig" data-fig="ensemble" role="img" aria-label="Schematic: fourteen simulations of precipitation change from 1950 to 2100 spread around one forced signal, with one observed record up to today"></div>
+          <div class="fig-ctrl">
+            <button class="px-btn px-btn-small" type="button" data-new-earth>Roll another Earth</button>
+            <p class="fig-readout" data-fig-readout aria-live="polite"></p>
+          </div>
+          <figcaption><span class="fig-label">Fig. 4 · Schematic</span> Fourteen simulations share one forced signal and differ only by internal variability; the observed record is one more draw from that variability. Roll another Earth to see how far the observed trend can stray from the forced one by chance, and point at the plot to read any year. <span class="fig-note">Conceptual illustration, not data.</span></figcaption>
         </figure>
         <div class="r-text">
           <h2 id="t-predictability">Climate change and predictability</h2>
@@ -143,33 +161,37 @@
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="wrap footer-grid">
-      <div>
-        <p class="footer-name">Coastal Weather and Climate Extremes Lab</p>
-        <p>Department of Oceanography &amp; Coastal Sciences<br>College of the Coast &amp; Environment<br>Louisiana State University</p>
+  <footer class="px-footer">
+    <div class="footer-sky"><canvas data-sky="gulf" aria-hidden="true"></canvas></div>
+    <div class="footer-body">
+      <div class="wrap footer-grid">
+        <div>
+          <p class="footer-name">Coastal Weather and Climate <span>Extremes</span> Lab</p>
+          <p>Department of Oceanography &amp; Coastal Sciences<br>College of the Coast &amp; Environment<br>Louisiana State University</p>
+        </div>
+        <div>
+          <h2 class="footer-head">Visit</h2>
+          <address>2103 Energy, Coast &amp; Environment Bldg.<br>Louisiana State University<br>Baton Rouge, LA 70803</address>
+        </div>
+        <div>
+          <h2 class="footer-head">Contact</h2>
+          <ul>
+            <li><a href="mailto:wengui.liang@lsu.edu">wengui.liang@lsu.edu</a></li>
+            <li><a href="https://scholar.google.com/citations?user=57zJp6UAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a></li>
+            <li><a href="https://www.lsu.edu/cce/" target="_blank" rel="noopener">College of the Coast &amp; Environment</a></li>
+          </ul>
+        </div>
       </div>
-      <div>
-        <h2 class="footer-head">Visit</h2>
-        <address>2103 Energy, Coast &amp; Environment Bldg.<br>Louisiana State University<br>Baton Rouge, LA 70803</address>
+      <div class="wrap footer-bottom">
+        <p>&copy; <span data-current-year>2026</span> Coastal Weather and Climate Extremes Lab, Louisiana State University</p>
       </div>
-      <div>
-        <h2 class="footer-head">Contact</h2>
-        <ul>
-          <li><a href="mailto:wengui.liang@lsu.edu">wengui.liang@lsu.edu</a></li>
-          <li><a href="https://scholar.google.com/citations?user=57zJp6UAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a></li>
-          <li><a href="https://www.lsu.edu/cce/" target="_blank" rel="noopener">College of the Coast &amp; Environment</a></li>
-        </ul>
-      </div>
-    </div>
-    <div class="wrap footer-bottom">
-      <p>&copy; <span data-current-year>2026</span> Coastal Weather and Climate Extremes Lab, Louisiana State University</p>
     </div>
   </footer>
 
-  <script src="data/publications.js?v=20261029c" defer></script>
-  <script src="assets/js/wxmap.js?v=20261029c" defer></script>
-  <script src="assets/js/schematics.js?v=20261029c" defer></script>
-  <script src="assets/js/main.js?v=20261029c" defer></script>
+  <script src="data/publications.js?v=20261202a" defer></script>
+  <script src="assets/js/wxmap.js?v=20261202a" defer></script>
+  <script src="assets/js/pixelsky.js?v=20261202a" defer></script>
+  <script src="assets/js/figures.js?v=20261202a" defer></script>
+  <script src="assets/js/main.js?v=20261202a" defer></script>
 </body>
 </html>

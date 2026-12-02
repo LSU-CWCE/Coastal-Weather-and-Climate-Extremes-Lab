@@ -1433,6 +1433,19 @@
     }
   };
 
+  // The fields and the projection, shared with the pixel skies (pixelsky.js).
+  window.LAB_FIELDS = {
+    makeView: makeView, stormTotal: stormTotal, moistureFlow: moistureFlow, jetSpeed: jetSpeed,
+    sst: sst, stormRain: stormRain, members: MEMBERS, isLand: isLand, home: HOME, eye: EYE,
+    pressure: pressure, low: LOW, track: TRACK, borders: BORDERS, lakes: LAKES, states: GULF_STATES, ida: IDA,
+    // Any number of ensemble members; the first 20 are the ones the charts use.
+    ensemble: function (n) {
+      var out = [];
+      for (var i = 0; i < n; i++) out.push(i < MEMBERS.length ? MEMBERS[i] : member(seeded(i + 7)));
+      return out;
+    }
+  };
+
   var charts = Array.prototype.map.call(document.querySelectorAll('canvas[data-chart]'), function (c) { return new Chart(c); });
   if (!charts.length) return;
   var flows = charts.map(function (c) { return c.flow; }).filter(Boolean);

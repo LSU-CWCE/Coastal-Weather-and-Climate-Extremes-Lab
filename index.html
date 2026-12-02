@@ -14,187 +14,286 @@
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="theme-color" content="#0b1117">
+  <meta name="theme-color" content="#f6f7f5">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600&amp;family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..600&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=20261029c">
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;family=Jersey+10&amp;family=Silkscreen:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/pixel.css?v=20261202a">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <header class="site-header">
-    <div class="wrap">
-      <a class="brand" href="index.html">
-        <span class="brand-name">Coastal Weather and Climate Extremes Lab</span>
-        <span class="brand-sub">Louisiana State University</span>
+  <header class="topbar">
+    <nav class="px-nav" aria-label="Primary">
+      <a class="mark" href="index.html" aria-label="Coastal Weather and Climate Extremes Lab, home">
+        <svg viewBox="0 0 16 12" aria-hidden="true"><path d="M5 2h4v2h2v1h3v3h2v4H0V8h1V5h2V3h2z" fill="currentColor"/><path d="M11 9h3v3h-3z" fill="#f1c33a"/></svg>
       </a>
-      <nav class="nav" aria-label="Primary">
-        <a href="research.html">Research</a>
-        <a href="people.html">People</a>
-        <a href="publications.html">Publications</a>
-        <a href="contact.html">Contact</a>
-      </nav>
-    </div>
+      <a href="research.html">Research</a>
+      <a href="people.html">People</a>
+      <a href="publications.html">Papers</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <p class="px-station" data-live-weather hidden><span class="live-dot" aria-hidden="true"></span><span class="st-id">KBTR</span> Baton Rouge <b data-live-text></b></p>
   </header>
 
   <main id="main">
-    <section class="hero" aria-labelledby="hero-title">
-      <canvas class="chart-layer" data-chart="surface" data-view="hero" data-theme="night" data-flow aria-hidden="true"></canvas>
-      <div class="hero-inner wrap">
-        <p class="hero-affil">Department of Oceanography &amp; Coastal Sciences, Louisiana State University</p>
-        <h1 id="hero-title">Coastal Weather and Climate <em>Extremes</em> Lab</h1>
-        <p class="lede">We study heavy rainfall, hurricanes, and other extreme weather, and how the atmospheric circulation, the ocean, and a warming climate shape them, with a particular interest in coastal regions such as the U.S. Gulf Coast.</p>
-        <div class="cta-row">
-          <a class="btn btn-light" href="research.html">Our research <svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a>
-          <a class="btn btn-ghost" href="publications.html">Publications</a>
+    <!-- The opening: a pixel weather map of the 2016 flood. Scrolling this section moves time. -->
+    <section class="flood" data-flood aria-labelledby="hero-title">
+      <div class="flood-stage">
+        <canvas class="sky-layer" data-sky="flood" aria-hidden="true"></canvas>
+
+        <div class="map-labels" aria-hidden="true">
+          <span class="ml is-off state" data-at="30.95,-91.95">Louisiana</span>
+          <span class="ml is-off state" data-at="31.6,-90.3">Mississippi</span>
+          <span class="ml is-off state" data-at="30.4,-94.5">Texas</span>
+          <span class="ml is-off state" data-at="31.3,-88.3">Alabama</span>
+          <span class="ml is-off water" data-at="28.6,-90.2">Gulf of Mexico</span>
+          <span class="ml is-off city home" data-at="30.45,-91.19"><i></i>Baton Rouge</span>
+          <span class="ml is-off city" data-at="29.95,-90.07"><i></i>New Orleans</span>
+          <span class="ml is-off city" data-at="30.22,-92.02"><i></i>Lafayette</span>
+          <span class="ml is-off city watson" data-at="30.58,-90.95"><i class="x"></i>Watson</span>
+          <span class="ml is-off low" data-low><b>L</b></span>
         </div>
-      </div>
-      <div class="hero-meta">
-        <div class="wrap">
-          <div class="meta-item"><span class="meta-label">Principal investigator</span>Dr. Wengui Liang</div>
-          <div class="meta-item"><span class="meta-label">Based in</span>Baton Rouge, Louisiana</div>
-          <div class="meta-item">
-            <span class="meta-label">Chart key (after the August 2016 Louisiana flood, approximate)</span>
-            <ul class="hero-legend">
-              <li><svg viewBox="0 0 26 11" aria-hidden="true"><path d="M1 7.5c6-4.5 12-4.5 24-1" fill="none" stroke="#c9cbc6" stroke-width="1"/></svg>Isobars, 2 hPa</li>
-              <li><svg viewBox="0 0 26 11" aria-hidden="true"><ellipse cx="13" cy="5.5" rx="12" ry="4.6" fill="rgba(231,232,228,.05)" stroke="rgba(231,232,228,.5)" stroke-width=".8" stroke-dasharray="2 2"/><ellipse cx="13" cy="5.5" rx="7" ry="2.8" fill="rgba(201,160,135,.16)" stroke="rgba(201,160,135,.8)" stroke-width=".8"/><ellipse cx="13" cy="5.5" rx="3" ry="1.3" fill="rgba(201,160,135,.35)" stroke="#c9a087" stroke-width=".9"/></svg>Storm-total rain, 5 in steps</li>
-              <li><svg viewBox="0 0 26 11" aria-hidden="true"><path d="M1 5.5h17" stroke="#c9cbc6" stroke-width="1.1" stroke-dasharray="3.5 2.5"/><path d="M25 5.5 18 2v7z" fill="#c9cbc6"/></svg>Track of the low</li>
-              <li><svg viewBox="0 0 26 11" aria-hidden="true"><path d="M1 8c5-1 9-4 14-5s7 0 10 1" fill="none" stroke="rgba(231,232,228,.55)" stroke-width="1"/></svg>Moisture flow</li>
-            </ul>
+
+        <div class="split" data-split hidden>
+          <span class="split-side left">1950s climate</span>
+          <span class="split-side right">+2 °C climate</span>
+          <button class="split-handle" type="button" data-split-handle role="slider" aria-label="Divider between the 1950s and +2 °C climates" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><i></i></button>
+        </div>
+
+        <div class="title-block">
+          <p class="px-kicker" data-sky-clear>Louisiana State University · Oceanography &amp; Coastal Sciences</p>
+          <h1 id="hero-title" class="logotype" data-sky-clear>
+            <span class="lt-line">Coastal Weather</span>
+            <span class="lt-line">and Climate</span>
+            <span class="lt-line"><button class="lt-extremes" type="button" data-downpour title="Make it rain">Extremes</button> Lab</span>
+          </h1>
+          <div class="title-more" data-sky-clear>
+            <p class="lede">We study heavy rainfall, hurricanes, and other extreme weather, and how the circulation, the ocean, and a warming climate shape them, with a particular interest in the U.S. Gulf Coast.</p>
+            <div class="cta-row">
+              <a class="px-btn px-btn-primary" href="research.html">Our research</a>
+              <a class="px-btn" href="publications.html">Papers</a>
+            </div>
           </div>
-          <button class="motion-toggle" type="button" data-flow-toggle aria-pressed="false">
-            <svg class="i-pause" viewBox="0 0 10 10" fill="currentColor" aria-hidden="true"><rect x="1.5" y="1" width="2.4" height="8"/><rect x="6.1" y="1" width="2.4" height="8"/></svg>
-            <svg class="i-play" viewBox="0 0 10 10" fill="currentColor" aria-hidden="true"><path d="M2 1l7 4-7 4z"/></svg>
-            <span class="label">Pause motion</span>
-          </button>
+        </div>
+
+        <aside class="hud px-panel" data-sky-clear aria-label="Flood readout and controls">
+          <p class="hud-head"><span class="live" aria-hidden="true"></span>Replay · Louisiana flood</p>
+          <p class="hud-time" data-flood-clock>11 Aug 2016 · 00:00 CDT</p>
+          <div class="hud-rain">
+            <div class="gauge" aria-hidden="true"><i data-flood-fill></i></div>
+            <div>
+              <p class="hud-big"><b data-flood-total>0.0</b> in</p>
+              <p class="hud-small">rain so far at Watson, LA</p>
+              <div class="scrub" data-flood-scrub role="slider" tabindex="0" aria-label="Time in the replay, in hours from 00:00 on 11 August" aria-valuemin="0" aria-valuemax="72" aria-valuenow="0">
+                <canvas class="hyeto" data-flood-hyeto aria-hidden="true"></canvas>
+              </div>
+              <p class="hud-small">hourly rain, 11 to 13 Aug · drag to move time</p>
+              <p class="hud-compare" data-flood-compare hidden>1950s <b data-flood-left>0.0</b> in · +2 °C <b data-flood-right>0.0</b> in</p>
+            </div>
+          </div>
+          <div class="hud-ctrl">
+            <p class="hud-label">Model grid</p>
+            <div class="seg" role="group" aria-label="Model grid spacing">
+              <button type="button" data-grid-km="100" aria-pressed="false">100 km</button>
+              <button type="button" data-grid-km="25" aria-pressed="false">25 km</button>
+              <button type="button" data-grid-km="12" aria-pressed="true">12 km</button>
+              <button type="button" data-grid-km="4" aria-pressed="false">4 km</button>
+            </div>
+          </div>
+          <div class="hud-ctrl">
+            <p class="hud-label">Climate</p>
+            <div class="seg" role="group" aria-label="Climate">
+              <button type="button" data-climate="-1" aria-pressed="false">1950s</button>
+              <button type="button" data-climate="0" aria-pressed="true">2016</button>
+              <button type="button" data-climate="2" aria-pressed="false">+2 °C</button>
+              <button type="button" data-climate="split" aria-pressed="false">Split</button>
+            </div>
+            <p class="hud-small">About 7% more water vapour per °C of warming. Illustrative.</p>
+          </div>
+          <p class="hud-try"><b>Try</b> hover a cell · click to start a storm · drag the bars · split the climate</p>
+        </aside>
+
+        <div class="story" aria-live="polite">
+          <p class="px-panel story-step" data-step data-from="0" data-to="24"><span class="step-date">11 Aug</span>A weak, slow low drifts in from the Alabama coast and pulls moisture off the warm Gulf.</p>
+          <p class="px-panel story-step" data-step data-from="24" data-to="50"><span class="step-date">12 Aug</span>The air over Louisiana holds near-record water vapour. Storms keep forming over the same parishes, hour after hour.</p>
+          <p class="px-panel story-step" data-step data-from="50" data-to="70"><span class="step-date">13 Aug</span>The rain eases as the low moves west. By the end of the day 31.39 in has fallen at Watson, near Baton Rouge; parts of the state saw more than 20 in in 48 hours, about a 1-in-1,000-year rain.</p>
+          <p class="px-panel story-step" data-step data-from="70" data-to="72"><span class="step-date">The question</span>What sets rain this extreme, and how will it change as the climate warms? That is what this lab works on. <a href="research.html">See our research</a></p>
+        </div>
+
+        <p class="scroll-cue" aria-hidden="true"><span>Scroll to move time</span><i></i></p>
+        <div class="map-key px-panel">
+          <p class="key-row" aria-label="Map key">
+            <span class="key-item"><i class="sw sw-cloud"></i>Cloud</span>
+            <span class="key-item"><i class="sw sw-heavy"></i>Heavy rain</span>
+            <span class="key-item"><i class="sw sw-gold"></i>Heaviest</span>
+            <span class="key-item"><i class="sw sw-iso"></i>Isobar, 2 hPa</span>
+            <span class="key-item"><i class="sw sw-track"></i>Low's track</span>
+          </p>
+          <p class="key-scale"><i class="scale-bar" data-scale-bar></i><span data-scale-label>100 km</span></p>
+          <button class="motion-toggle px-btn px-btn-small" type="button" data-sky-toggle aria-pressed="false"><span class="label">Pause motion</span></button>
         </div>
       </div>
     </section>
 
-    <section class="section" aria-labelledby="about-title">
-      <div class="wrap row">
-        <div>
-          <span class="kicker">About the lab</span>
-          <h2 id="about-title" class="row-head">Why extremes</h2>
-        </div>
-        <div>
-          <p class="statement">We want to understand the <em>physical mechanisms</em> behind <span class="hl">weather and climate extremes</span>, how they respond to a changing climate, and how predictable they are.</p>
-          <div class="cols-2">
-            <p>Our research covers weather and climate dynamics and the hydrological cycle, with an emphasis on extreme precipitation, hurricanes, and other extremes in coastal regions and beyond.</p>
-            <p>We look at how the atmospheric general circulation, ocean conditions, and external forcing shape these events and their variability on regional and global scales, using observations and climate model simulations.</p>
-          </div>
+    <section class="px-section" aria-labelledby="about-title">
+      <div class="wrap about">
+        <p class="px-kicker">About the lab</p>
+        <h2 id="about-title" class="statement">We want to understand the <mark>physical mechanisms</mark> behind weather and climate extremes, how they respond to a changing climate, and how predictable they are.</h2>
+        <div class="cols-2">
+          <p>Our research covers weather and climate dynamics and the hydrological cycle, with an emphasis on extreme precipitation, hurricanes, and other extremes in coastal regions and beyond.</p>
+          <p>We look at how the atmospheric general circulation, ocean conditions, and external forcing shape these events and their variability on regional and global scales, using observations and climate model simulations.</p>
         </div>
       </div>
     </section>
 
-    <section class="section section-alt" aria-labelledby="research-title">
+    <section class="px-section px-section-tint" aria-labelledby="research-title">
       <div class="wrap">
-        <div class="row">
+        <div class="section-head">
           <div>
-            <span class="kicker">Research</span>
-            <h2 id="research-title" class="row-head">Four lines of work</h2>
+            <p class="px-kicker">Research</p>
+            <h2 id="research-title">Four lines of work</h2>
           </div>
-          <p class="intro">Each theme asks a different question about extreme weather, from what sets the heaviest rainfall to how predictable its future is.</p>
+          <p>Pick a theme. Each one plays out on the same pixel grid a climate model uses.</p>
         </div>
-        <div class="themes">
-          <a class="theme" href="research.html#precip">
-            <svg class="theme-glyph" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M10 12v14M18 12v22M26 12v10M34 12v28M42 12v18"/><path class="accent" d="M50 12v42" stroke-width="2"/><path d="M6 58h52" opacity=".4"/></svg>
-            <h3>Extreme precipitation</h3>
-            <p>What sets the intensity and frequency of heavy rainfall, and how its moisture supply and dynamics change as the climate warms.</p>
-            <span class="more">More<svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></span>
-          </a>
-          <a class="theme" href="research.html#coastal">
-            <svg class="theme-glyph" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M18 8l-4 12M28 8l-4 12M38 8l-4 12" opacity=".6"/><path class="accent" d="M50 6l-6 18" stroke-width="2"/><path d="M6 34h38m-5-4 5 4-5 4"/><path d="M6 50c4-3 8-3 12 0s8 3 12 0 8-3 12 0 8 3 12 0 4-1.5 4-1.5" opacity=".5"/></svg>
-            <h3>Coastal weather extremes</h3>
-            <p>Heavy rain, hurricanes, and other high-impact weather along the Gulf Coast, and the coastal processes, such as low-level jets, that feed them.</p>
-            <span class="more">More<svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></span>
-          </a>
-          <a class="theme" href="research.html#circulation">
-            <svg class="theme-glyph" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M4 30c8-14 16-14 24 0s16 14 24 0c3-5 6-8 8-9" stroke-width="2"/><path d="M4 18c8-10 16-10 24 0s16 10 24 0" opacity=".45"/><path class="accent" d="M4 50c4-3 8-3 12 0s8 3 12 0 8-3 12 0 8 3 12 0 6-2 8-2"/></svg>
-            <h3>Circulation, oceans, and forcing</h3>
-            <p>How the general circulation, ocean conditions, and external forcing organize extremes on regional and global scales.</p>
-            <span class="more">More<svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></span>
-          </a>
-          <a class="theme" href="research.html#predictability">
-            <svg class="theme-glyph" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M6 44c10 0 14-2 20-8s14-16 32-20" opacity=".35"/><path d="M6 44c10 0 14-1 20-6s14-10 32-10" opacity=".35"/><path d="M6 44c10 0 14 0 20-3s14-4 32-2" opacity=".35"/><path class="accent" d="M6 44c10 0 14-1 20-5s14-8 32-11" stroke-width="2"/></svg>
-            <h3>Change and predictability</h3>
-            <p>Separating forced signals from internal variability to explain observed trends, project future change, and judge predictability.</p>
-            <span class="more">More<svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></span>
-          </a>
+
+        <div class="stage px-panel" data-stage>
+          <div class="stage-tabs" role="tablist" aria-label="Research themes">
+            <button type="button" role="tab" data-stage-tab="rain" aria-selected="true" aria-controls="panel-rain" id="tab-rain"><span class="num">01</span>Extreme rain</button>
+            <button type="button" role="tab" data-stage-tab="ida" aria-selected="false" aria-controls="panel-ida" id="tab-ida" tabindex="-1"><span class="num">02</span>Coastal extremes</button>
+            <button type="button" role="tab" data-stage-tab="jet" aria-selected="false" aria-controls="panel-jet" id="tab-jet" tabindex="-1"><span class="num">03</span>Circulation</button>
+            <button type="button" role="tab" data-stage-tab="ensemble" aria-selected="false" aria-controls="panel-ensemble" id="tab-ensemble" tabindex="-1"><span class="num">04</span>Predictability</button>
+          </div>
+          <div class="stage-body">
+            <div class="stage-view"><canvas data-sky="rain" aria-hidden="true"></canvas></div>
+            <div class="stage-text">
+              <div role="tabpanel" id="panel-rain" aria-labelledby="tab-rain" data-stage-panel="rain">
+                <p class="stage-tag">Storm-total rain, August 2016, accumulating</p>
+                <h3>Extreme precipitation and the hydrological cycle</h3>
+                <p>What sets the intensity and frequency of heavy rainfall, and how its moisture supply and dynamics change as the climate warms.</p>
+                <div class="stage-ctrl"><button class="px-btn px-btn-small" type="button" data-rain-replay>Replay the three days</button></div>
+                <a class="px-link" href="research.html#precip">More on this theme</a>
+              </div>
+              <div role="tabpanel" id="panel-ida" aria-labelledby="tab-ida" data-stage-panel="ida" hidden>
+                <p class="stage-tag">Hurricane Ida, 2021, along its real track</p>
+                <h3>Coastal weather extremes</h3>
+                <p>Heavy rain, hurricanes, and other high-impact weather along the Gulf Coast, and the coastal processes, such as low-level jets, that feed them.</p>
+                <div class="stage-ctrl">
+                  <label class="px-range-label" for="ida-time">Along the NHC best track</label>
+                  <input class="px-range" id="ida-time" type="range" min="0" max="20" step="0.05" value="4" data-ida-time>
+                  <p class="ida-readout" data-ida-readout aria-live="off"></p>
+                </div>
+                <a class="px-link" href="research.html#coastal">More on this theme</a>
+              </div>
+              <div role="tabpanel" id="panel-jet" aria-labelledby="tab-jet" data-stage-panel="jet" hidden>
+                <p class="stage-tag">The jet stream aloft, with a trough swinging through</p>
+                <h3>Circulation, oceans, and forcing</h3>
+                <p>How the general circulation, ocean conditions, and external forcing organize extremes on regional and global scales.</p>
+                <div class="stage-ctrl">
+                  <label class="px-range-label" for="jet-shift">Move the trough west or east</label>
+                  <input class="px-range" id="jet-shift" type="range" min="-4" max="4" step="0.05" value="0" data-jet-shift>
+                </div>
+                <a class="px-link" href="research.html#circulation">More on this theme</a>
+              </div>
+              <div role="tabpanel" id="panel-ensemble" aria-labelledby="tab-ensemble" data-stage-panel="ensemble" hidden>
+                <p class="stage-tag">Simulations drifting apart as lead time grows</p>
+                <h3>Climate change and predictability</h3>
+                <p>Separating forced signals from internal variability to explain observed trends, project future change, and judge predictability.</p>
+                <div class="stage-ctrl">
+                  <p class="px-range-label">Members in the ensemble</p>
+                  <div class="seg" role="group" aria-label="Members in the ensemble">
+                    <button type="button" data-member-count="5" aria-pressed="false">5</button>
+                    <button type="button" data-member-count="20" aria-pressed="true">20</button>
+                    <button type="button" data-member-count="50" aria-pressed="false">50</button>
+                  </div>
+                </div>
+                <a class="px-link" href="research.html#predictability">More on this theme</a>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="section section-dark" aria-labelledby="methods-title">
+    <section class="px-section" data-pipeline aria-labelledby="methods-title">
       <div class="wrap">
-        <div class="row">
+        <div class="section-head">
           <div>
-            <span class="kicker">How we work</span>
-            <h2 id="methods-title" class="row-head">From records to <em>mechanisms</em></h2>
+            <p class="px-kicker">How we work</p>
+            <h2 id="methods-title">From records to mechanisms</h2>
           </div>
-          <p class="intro">Observations show what has changed. Model experiments and moisture budgets explain why, and together they tell us what to expect.</p>
+          <p>Observations show what has changed. Model experiments and moisture budgets explain why, and together they tell us what to expect.</p>
         </div>
-        <div class="steps">
-          <div class="step"><h3>Observations</h3><p>Observational records of heavy rainfall, storms, and the large-scale circulation show how extremes have changed.</p></div>
-          <div class="step"><h3>Model experiments</h3><p>Climate model simulations and targeted experiments isolate the roles of individual forcings and processes.</p></div>
-          <div class="step"><h3>Moisture budgets</h3><p>Moisture budget analysis separates the thermodynamic and dynamic processes behind extreme precipitation.</p></div>
-          <div class="step"><h3>Change and predictability</h3><p>We assess how high-impact events respond to climate change and how predictable they are.</p></div>
+        <div class="pipeline">
+          <div class="pipe-track" aria-hidden="true"><i class="pipe-packet"></i></div>
+          <ol class="steps">
+            <li><span class="px-icon" data-icon="gauge" aria-hidden="true"></span><h3>Observations</h3><p>Records of heavy rainfall, storms, and the large-scale circulation show how extremes have changed.</p></li>
+            <li><span class="px-icon" data-icon="grid" aria-hidden="true"></span><h3>Model experiments</h3><p>Climate model simulations and targeted experiments isolate the roles of individual forcings and processes.</p></li>
+            <li><span class="px-icon" data-icon="budget" aria-hidden="true"></span><h3>Moisture budgets</h3><p>Moisture budget analysis separates the thermodynamic and dynamic processes behind extreme precipitation.</p></li>
+            <li><span class="px-icon" data-icon="fan" aria-hidden="true"></span><h3>Change and predictability</h3><p>We assess how high-impact events respond to climate change and how predictable they are.</p></li>
+          </ol>
         </div>
-        <div class="scale-note"><span>Regional scales</span><span class="line" aria-hidden="true"></span><span>Global scales</span></div>
       </div>
     </section>
 
-    <section class="section" aria-labelledby="pubs-title">
-      <div class="wrap row">
-        <div>
-          <span class="kicker">Publications</span>
-          <h2 id="pubs-title" class="row-head">Recent papers</h2>
-          <p class="more"><a href="publications.html">All publications</a></p>
+    <section class="px-section px-section-tint" aria-labelledby="pubs-title">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="px-kicker">Papers</p>
+            <h2 id="pubs-title">Recent papers</h2>
+          </div>
+          <p><a class="px-link" href="publications.html">All publications</a></p>
         </div>
         <div class="pub-list" data-pubs="latest" data-limit="3"></div>
       </div>
     </section>
 
-    <section class="section section-alt" aria-labelledby="news-title">
-      <div class="wrap row">
-        <div>
-          <span class="kicker">News</span>
-          <h2 id="news-title" class="row-head">Lab notes</h2>
+    <section class="px-section" aria-labelledby="news-title">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="px-kicker">News</p>
+            <h2 id="news-title">Lab notes</h2>
+          </div>
         </div>
-        <div class="news-list" data-news data-limit="4"></div>
+        <div class="news-list" data-news data-limit="3"></div>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="wrap footer-grid">
-      <div>
-        <p class="footer-name">Coastal Weather and Climate Extremes Lab</p>
-        <p>Department of Oceanography &amp; Coastal Sciences<br>College of the Coast &amp; Environment<br>Louisiana State University</p>
+  <footer class="px-footer">
+    <div class="footer-sky"><canvas data-sky="gulf" aria-hidden="true"></canvas></div>
+    <div class="footer-body">
+      <div class="wrap footer-grid">
+        <div>
+          <p class="footer-name">Coastal Weather and Climate <span>Extremes</span> Lab</p>
+          <p>Department of Oceanography &amp; Coastal Sciences<br>College of the Coast &amp; Environment<br>Louisiana State University</p>
+        </div>
+        <div>
+          <h2 class="footer-head">Visit</h2>
+          <address>2103 Energy, Coast &amp; Environment Bldg.<br>Louisiana State University<br>Baton Rouge, LA 70803</address>
+        </div>
+        <div>
+          <h2 class="footer-head">Contact</h2>
+          <ul>
+            <li><a href="mailto:wengui.liang@lsu.edu">wengui.liang@lsu.edu</a></li>
+            <li><a href="https://scholar.google.com/citations?user=57zJp6UAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a></li>
+            <li><a href="https://www.lsu.edu/cce/" target="_blank" rel="noopener">College of the Coast &amp; Environment</a></li>
+          </ul>
+        </div>
       </div>
-      <div>
-        <h2 class="footer-head">Visit</h2>
-        <address>2103 Energy, Coast &amp; Environment Bldg.<br>Louisiana State University<br>Baton Rouge, LA 70803</address>
+      <div class="wrap footer-bottom">
+        <p>&copy; <span data-current-year>2026</span> Coastal Weather and Climate Extremes Lab, Louisiana State University</p>
       </div>
-      <div>
-        <h2 class="footer-head">Contact</h2>
-        <ul>
-          <li><a href="mailto:wengui.liang@lsu.edu">wengui.liang@lsu.edu</a></li>
-          <li><a href="https://scholar.google.com/citations?user=57zJp6UAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a></li>
-          <li><a href="https://www.lsu.edu/cce/" target="_blank" rel="noopener">College of the Coast &amp; Environment</a></li>
-        </ul>
-      </div>
-    </div>
-    <div class="wrap footer-bottom">
-      <p>&copy; <span data-current-year>2026</span> Coastal Weather and Climate Extremes Lab, Louisiana State University</p>
     </div>
   </footer>
 
-  <script src="data/publications.js?v=20261029c" defer></script>
-  <script src="data/news.js?v=20261029c" defer></script>
-  <script src="assets/js/wxmap.js?v=20261029c" defer></script>
-  <script src="assets/js/main.js?v=20261029c" defer></script>
+  <script src="data/publications.js?v=20261202a" defer></script>
+  <script src="data/news.js?v=20261202a" defer></script>
+  <script src="assets/js/wxmap.js?v=20261202a" defer></script>
+  <script src="assets/js/pixelsky.js?v=20261202a" defer></script>
+  <script src="assets/js/main.js?v=20261202a" defer></script>
 </body>
 </html>

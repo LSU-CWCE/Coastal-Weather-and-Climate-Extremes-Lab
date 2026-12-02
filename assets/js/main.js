@@ -211,8 +211,8 @@
     var role = esc(m.role) + (m.position ? ' · ' + esc(m.position) : '');
 
     var links = '';
-    if (m.email) links += '<a class="btn btn-dark" href="mailto:' + esc(m.email) + '">Email</a>';
-    if (m.url) links += '<a class="btn btn-outline" ' + linkAttrs(m.url) + '>Website</a>';
+    if (m.email) links += '<a class="px-btn px-btn-primary" href="mailto:' + esc(m.email) + '">Email</a>';
+    if (m.url) links += '<a class="px-btn" ' + linkAttrs(m.url) + '>Website</a>';
 
     var education = '';
     if (Array.isArray(m.education) && m.education.length) {
@@ -296,4 +296,94 @@
   /* ---------- Footer year ---------- */
 
   $$('[data-current-year]').forEach(function (el) { el.textContent = new Date().getFullYear(); });
+
+  /* ---------- Weather in Baton Rouge now ---------- */
+
+  // The latest observation at Baton Rouge Metropolitan Airport (KBTR), from the National Weather
+  // Service. Kept for ten minutes per visit; the element stays hidden if anything goes wrong.
+  var liveEl = $('[data-live-weather]');
+  if (liveEl && window.fetch) {
+    var KEY = 'lab-kbtr', show = function (o) {
+      var f = Math.round(o.c * 9 / 5 + 32);
+      liveEl.querySelector('[data-live-text]').textContent = f + '°F, ' + o.text.toLowerCase();
+      liveEl.title = 'Observed ' + new Date(o.time).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) + ' at Baton Rouge Metro Airport (NWS)';
+      liveEl.hidden = false;
+    };
+    var cached = null;
+    try { cached = JSON.parse(sessionStorage.getItem(KEY) || 'null'); } catch (e) { /* storage blocked */ }
+    if (cached && Date.now() - cached.at < 600000) {
+      show(cached);
+    } else {
+      fetch('https://api.weather.gov/stations/KBTR/observations/latest')
+        .then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); })
+        .then(function (j) {
+          var p = j.properties || {}, c = p.temperature && p.temperature.value;
+          if (c == null || !p.textDescription) return;
+          var o = { c: c, text: p.textDescription, time: p.timestamp, at: Date.now() };
+          try { sessionStorage.setItem(KEY, JSON.stringify(o)); } catch (e) { /* storage blocked */ }
+          show(o);
+        })
+        .catch(function () { /* leave it hidden */ });
+    }
+  }
+
+  /* ---------- The top bar gets a backing once the page scrolls past the opening ---------- */
+
+  var topbar = $('.topbar');
+  if (topbar) {
+    var opening = $('[data-flood]');
+    var onBar = function () {
+      var limit = opening ? opening.getBoundingClientRect().bottom - 80 : 10 - window.scrollY;
+      topbar.classList.toggle('is-solid', opening ? limit < 0 : window.scrollY > 10);
+    };
+    window.addEventListener('scroll', onBar, { passive: true });
+    onBar();
+  }
+
+  /* ---------- Pixel icons ---------- */
+
+  // Small bitmaps, one character a pixel, drawn as crisp SVG in the current text colour.
+  var ICONS = {
+    gauge: [
+      '.....#......', '....###.....', '....###.....', '.....#......', '............', '...######...',
+      '...#....#...', '...#....#...', '...######...', '...######...', '...######...', '..########..'
+    ],
+    grid: [
+      '#############', '#...#...#...#', '#...#...#...#', '#...#...#...#', '#############', '#...#####...#',
+      '#...#####...#', '#...#####...#', '#############', '#...#...#...#', '#...#...#...#', '#...#...#...#', '#############'
+    ],
+    budget: [
+      '......#......', '.....###.....', '....#####....', '....#####....', '.....###.....', '.............',
+      '#...........#', '##....#....##', '######.######', '##....#....##', '#...........#', '.............'
+    ],
+    fan: [
+      '...........##', '.........##..', '.......##....', '.....##....##', '...##....##..', '.##....##....',
+      '#####........', '.##....##....', '...##....##..', '.....##....##', '.......##....', '.........##..', '...........##'
+    ]
+  };
+  $$('[data-icon]').forEach(function (el) {
+    var rows = ICONS[el.getAttribute('data-icon')];
+    if (!rows) return;
+    var w = rows[0].length, h = rows.length, d = '';
+    rows.forEach(function (row, y) {
+      // One rectangle per horizontal run of pixels.
+      row.replace(/#+/g, function (run, x) { d += 'M' + x + ' ' + y + 'h' + run.length + 'v1h-' + run.length + 'z'; return run; });
+    });
+    el.innerHTML = '<svg viewBox="0 0 ' + w + ' ' + h + '" aria-hidden="true"><path d="' + d + '" fill="currentColor"/></svg>';
+  });
+
+  /* ---------- How we work: a packet travels the pipeline as you scroll ---------- */
+
+  var pipeline = $('[data-pipeline]');
+  if (pipeline) {
+    var pipeSteps = $$('.steps li', pipeline);
+    var onPipe = function () {
+      var r = pipeline.getBoundingClientRect(), vh = window.innerHeight;
+      var p = Math.max(0, Math.min(1, (vh * 0.75 - r.top) / (r.height * 0.75)));
+      pipeline.style.setProperty('--pipe', p.toFixed(3));
+      pipeSteps.forEach(function (li, i) { li.classList.toggle('is-lit', p * pipeSteps.length > i + 0.15); });
+    };
+    window.addEventListener('scroll', onPipe, { passive: true });
+    onPipe();
+  }
 })();

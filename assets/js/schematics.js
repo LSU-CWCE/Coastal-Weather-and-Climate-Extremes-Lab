@@ -8,19 +8,19 @@
   'use strict';
 
   var W = 600, H = 450;
-  // Ink on paper, matching the charts: black for structure, a grey sea green, and clay for extremes.
+  // Ink on white, matching the pixel site: black for structure, sky blue, and LSU purple for extremes.
   var C = {
-    ink: '#151a1f',
-    ink2: '#41484e',
-    ink3: '#666d72',
-    sea: '#476b69',
-    clay: '#8e5a3e',
-    rule: 'rgba(21,26,31,0.14)',
-    axis: 'rgba(21,26,31,0.55)',
-    paper: '#f3f1ec'
+    ink: '#13151d',
+    ink2: '#444955',
+    ink3: '#6f7480',
+    sea: '#2f63a5',
+    clay: '#461d7c',
+    rule: 'rgba(19,21,29,0.14)',
+    axis: 'rgba(19,21,29,0.55)',
+    paper: '#ffffff'
   };
-  var SANS = 'Libre Franklin, Helvetica Neue, Arial, sans-serif';
-  var SERIF = 'Newsreader, Georgia, serif';
+  var SANS = 'Geist, Helvetica Neue, Arial, sans-serif';
+  var SERIF = "'Jersey 10', Geist, sans-serif";
 
   function marker(id, color) {
     return '<marker id="' + id + '" viewBox="0 0 10 10" refX="8.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" orient="auto-start-reverse">' +

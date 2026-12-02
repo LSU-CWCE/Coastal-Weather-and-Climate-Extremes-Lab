@@ -14,44 +14,43 @@
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="theme-color" content="#0b1117">
+  <meta name="theme-color" content="#f6f7f5">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600&amp;family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..600&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=20261029c">
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;family=Jersey+10&amp;family=Silkscreen:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/pixel.css?v=20261202a">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <header class="site-header">
-    <div class="wrap">
-      <a class="brand" href="index.html">
-        <span class="brand-name">Coastal Weather and Climate Extremes Lab</span>
-        <span class="brand-sub">Louisiana State University</span>
+  <header class="topbar">
+    <nav class="px-nav" aria-label="Primary">
+      <a class="mark" href="index.html" aria-label="Coastal Weather and Climate Extremes Lab, home">
+        <svg viewBox="0 0 16 12" aria-hidden="true"><path d="M5 2h4v2h2v1h3v3h2v4H0V8h1V5h2V3h2z" fill="currentColor"/><path d="M11 9h3v3h-3z" fill="#f1c33a"/></svg>
       </a>
-      <nav class="nav" aria-label="Primary">
-        <a href="research.html">Research</a>
-        <a href="people.html">People</a>
-        <a href="publications.html" aria-current="page">Publications</a>
-        <a href="contact.html">Contact</a>
-      </nav>
-    </div>
+      <a href="research.html">Research</a>
+      <a href="people.html">People</a>
+      <a href="publications.html" aria-current="page">Papers</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <p class="px-station" data-live-weather hidden><span class="live-dot" aria-hidden="true"></span><span class="st-id">KBTR</span> Baton Rouge <b data-live-text></b></p>
   </header>
 
   <main id="main">
-    <section class="page-band" aria-labelledby="page-title">
-      <canvas class="chart-layer" data-chart="ensemble" data-theme="night" data-flow aria-hidden="true"></canvas>
-      <div class="wrap">
-        <h1 id="page-title">Publications</h1>
-        <p class="lede">Peer-reviewed research on precipitation change, moisture transport, and the forced and internal drivers of the hydrological cycle. For citations and the most current list, see <a href="https://scholar.google.com/citations?user=57zJp6UAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a>.</p>
+    <section class="px-head" aria-labelledby="page-title">
+      <canvas data-sky="ensemble" aria-hidden="true"></canvas>
+      <div class="wrap px-head-text">
+        <p class="px-kicker" data-sky-clear>Publications</p>
+        <h1 id="page-title" data-sky-clear>Papers and <span class="storm-word">presentations</span></h1>
+        <p class="lede" data-sky-clear>Peer-reviewed research on precipitation change, moisture transport, and the forced and internal drivers of the hydrological cycle. For citations and the most current list, see <a href="https://scholar.google.com/citations?user=57zJp6UAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a>.</p>
       </div>
-      <p class="band-caption">Ensemble spaghetti: the 576- and 588-dam contours of 500-hPa height from 20 simulations, one in clay, with their mean in bold. Illustrative.</p>
+      <p class="px-head-cap">Twenty simulations of one forecast, a line each: bundled where they agree, fanning out downstream as they drift apart. Illustrative.</p>
     </section>
 
-    <section class="section" aria-label="Publication list">
+    <section class="px-section" aria-label="Publication list">
       <div class="wrap">
-        <div class="pub-toolbar">
+        <div class="pub-toolbar px-panel">
           <label class="search">
             <span class="visually-hidden">Search publications</span>
             <input id="pub-search" type="search" placeholder="Search titles, authors, journals" autocomplete="off">
@@ -64,43 +63,49 @@
     </section>
 
     <!-- Conference presentations and theses are rendered from data/publications.js -->
-    <section class="section section-alt" aria-labelledby="other-title">
+    <section class="px-section px-section-tint" aria-labelledby="other-title">
       <div class="wrap">
-        <div class="list-head">
-          <span class="kicker">Other work</span>
-          <h2 id="other-title" class="row-head">Conference presentations and theses</h2>
+        <div class="section-head">
+          <div>
+            <p class="px-kicker">Other work</p>
+            <h2 id="other-title">Conference presentations and theses</h2>
+          </div>
         </div>
         <div data-presentations></div>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="wrap footer-grid">
-      <div>
-        <p class="footer-name">Coastal Weather and Climate Extremes Lab</p>
-        <p>Department of Oceanography &amp; Coastal Sciences<br>College of the Coast &amp; Environment<br>Louisiana State University</p>
+  <footer class="px-footer">
+    <div class="footer-sky"><canvas data-sky="gulf" aria-hidden="true"></canvas></div>
+    <div class="footer-body">
+      <div class="wrap footer-grid">
+        <div>
+          <p class="footer-name">Coastal Weather and Climate <span>Extremes</span> Lab</p>
+          <p>Department of Oceanography &amp; Coastal Sciences<br>College of the Coast &amp; Environment<br>Louisiana State University</p>
+        </div>
+        <div>
+          <h2 class="footer-head">Visit</h2>
+          <address>2103 Energy, Coast &amp; Environment Bldg.<br>Louisiana State University<br>Baton Rouge, LA 70803</address>
+        </div>
+        <div>
+          <h2 class="footer-head">Contact</h2>
+          <ul>
+            <li><a href="mailto:wengui.liang@lsu.edu">wengui.liang@lsu.edu</a></li>
+            <li><a href="https://scholar.google.com/citations?user=57zJp6UAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a></li>
+            <li><a href="https://www.lsu.edu/cce/" target="_blank" rel="noopener">College of the Coast &amp; Environment</a></li>
+          </ul>
+        </div>
       </div>
-      <div>
-        <h2 class="footer-head">Visit</h2>
-        <address>2103 Energy, Coast &amp; Environment Bldg.<br>Louisiana State University<br>Baton Rouge, LA 70803</address>
+      <div class="wrap footer-bottom">
+        <p>&copy; <span data-current-year>2026</span> Coastal Weather and Climate Extremes Lab, Louisiana State University</p>
       </div>
-      <div>
-        <h2 class="footer-head">Contact</h2>
-        <ul>
-          <li><a href="mailto:wengui.liang@lsu.edu">wengui.liang@lsu.edu</a></li>
-          <li><a href="https://scholar.google.com/citations?user=57zJp6UAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a></li>
-          <li><a href="https://www.lsu.edu/cce/" target="_blank" rel="noopener">College of the Coast &amp; Environment</a></li>
-        </ul>
-      </div>
-    </div>
-    <div class="wrap footer-bottom">
-      <p>&copy; <span data-current-year>2026</span> Coastal Weather and Climate Extremes Lab, Louisiana State University</p>
     </div>
   </footer>
 
-  <script src="data/publications.js?v=20261029c" defer></script>
-  <script src="assets/js/wxmap.js?v=20261029c" defer></script>
-  <script src="assets/js/main.js?v=20261029c" defer></script>
+  <script src="data/publications.js?v=20261202a" defer></script>
+  <script src="assets/js/wxmap.js?v=20261202a" defer></script>
+  <script src="assets/js/pixelsky.js?v=20261202a" defer></script>
+  <script src="assets/js/main.js?v=20261202a" defer></script>
 </body>
 </html>
