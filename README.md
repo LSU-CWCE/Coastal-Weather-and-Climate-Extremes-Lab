@@ -50,7 +50,7 @@ Then open http://localhost:5173 in a browser.
 ```
 index.html, research.html, people.html, publications.html, contact.html   the five pages
 data/          publications, group members, news
-assets/css/    styles (colors and fonts are at the top of style.css)
-assets/js/     the weather charts, the research schematics, and the scripts that fill in the data
+assets/css/    styles (colors and fonts are at the top of pixel.css)
+assets/js/     the pixel weather scenes, the research figures, and the scripts that fill in the data
 assets/img/    photos, the site icon, and the image shown when a link is shared
 ```
