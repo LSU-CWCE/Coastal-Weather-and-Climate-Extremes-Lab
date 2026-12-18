@@ -212,7 +212,7 @@
 
     var links = '';
     if (m.email) links += '<a class="px-btn px-btn-primary" href="mailto:' + esc(m.email) + '">Email</a>';
-    if (m.url) links += '<a class="px-btn" ' + linkAttrs(m.url) + '>Website</a>';
+     if (m.url) links += '<a class="px-btn" ' + linkAttrs(m.url) + '>' + esc(m.urlLabel || 'Website') + '</a>';
 
     var education = '';
     if (Array.isArray(m.education) && m.education.length) {
@@ -223,10 +223,12 @@
       education = '<section><h4>Education</h4><p>' + esc(m.education) + '</p></section>';
     }
     var research = '';
-    if (m.research || m.skills) {
+    if (m.research || m.researchInterests || m.skills) {
       research = '<section>' +
         (m.research ? '<h4>Current research</h4><p>' + titleHTML(m.research) + '</p>' : '') +
-        (m.skills ? '<h4>Skills</h4><p>' + esc(m.skills) + '</p>' : '') + '</section>';
+        (m.researchInterests ? '<h4>Research interests</h4><p>' + esc(m.researchInterests) + '</p>' : '') +
+        (m.skills ? '<h4>Skills</h4><p>' + esc(m.skills) + '</p>' : '') +
+        '</section>';
     }
     var projects = m.projects && m.projects.length
       ? '<section><h4>Selected projects</h4><ul class="plain-list">' +
@@ -239,7 +241,9 @@
       '<div class="member-body">' +
       '<p class="member-role">' + role + '</p>' +
       '<h3>' + name + '</h3>' +
-      (m.bio ? '<p class="member-bio">' + esc(m.bio) + '</p>' : '') +
+      (m.bio ? m.bio.split(/\n\s*\n/).map(p =>
+        '<p class="member-bio">' + esc(p) + '</p>'
+      ).join('') : '') +
       (links ? '<p class="member-links">' + links + '</p>' : '') +
       (education || research ? '<div class="facts">' + education + research + '</div>' : '') +
       (projects || interests ? '<div class="facts">' + projects + interests + '</div>' : '') +
@@ -250,6 +254,29 @@
   if (membersRoot) {
     // Entries still marked `placeholder: true` stay in the data file but are not shown.
     var members = (window.LAB_MEMBERS || []).filter(function (m) { return !m.placeholder; });
+    const profile = {
+      name: "Muhtasim Haque Nahian",
+      role: "M.S. Student",
+      position: "Graduate Research Assistant",
+      group: "grad",
+      photo: "assets/img/people/muhtasim_h_nahian.png",
+      email: "mnahia1@lsu.edu",
+      url: "https://sites.google.com/view/nahianmh",
+      urlLabel: "Personal Website",
+      bio: [
+        "Muhtasim is an M.S. student in Oceanography and Coastal Sciences at Louisiana State University (LSU). He joined the lab as a Graduate Research Assistant under the supervision of Dr. Wengui Liang. His current research focuses on seasonal weather forecasting across the contiguous United States.",
+        "From his undergraduate studies through his professional career, Muhtasim has gained diverse research and practical experience in water resources and atmospheric science. Before joining LSU, he worked as a Research Assistant at his alma mater in Bangladesh. His professional experience includes integrated urban drainage modeling, coastal climate resilience planning, hydrologic analysis for an integrated growth network development study, and hydro-biological modeling to assess fish spawning habitat suitability in the Halda River."
+      ].join("\n\n"),
+      education: [
+        ["2026–", "M.S., Oceanography and Coastal Sciences", "Louisiana State University (in progress)"],
+        ["2019–2024", "B.Sc. (Engg.) in Water Resources Engineering", "Bangladesh University of Engineering and Technology (BUET)"]
+      ],
+      researchInterests: "Climate data analysis, hydrologic and hydrodynamic analysis, and geospatial analysis."
+    };
+
+    if (!members.some(m => m.email === profile.email || m.name === profile.name)) {
+      members.push(profile);
+    }
     var html = '';
     var used = GROUPS.filter(function (g) { return members.some(function (m) { return m.group === g.id; }); });
     var byGroup = function (g) { return members.filter(function (m) { return m.group === g.id; }); };
