@@ -264,14 +264,14 @@
       url: "https://sites.google.com/view/nahianmh",
       urlLabel: "Personal Website",
       bio: [
-        "Muhtasim is an M.S. student in Oceanography and Coastal Sciences at Louisiana State University (LSU). He joined the lab as a Graduate Research Assistant under the supervision of Dr. Wengui Liang. His current research focuses on seasonal weather forecasting across the contiguous United States.",
+        "Muhtasim is an M.S. student in Oceanography and Coastal Sciences. He joined the lab in August 2026 as a Graduate Research Assistant under the supervision of Dr. Wengui Liang. His current research focuses on seasonal weather forecasting across the contiguous United States.",
         "From his undergraduate studies through his professional career, Muhtasim has gained diverse research and practical experience in water resources and atmospheric science. Before joining LSU, he worked as a Research Assistant at his alma mater in Bangladesh. His professional experience includes integrated urban drainage modeling, coastal climate resilience planning, hydrologic analysis for an integrated growth network development study, and hydro-biological modeling to assess fish spawning habitat suitability in the Halda River."
       ].join("\n\n"),
       education: [
         ["2026–", "M.S., Oceanography and Coastal Sciences", "Louisiana State University (in progress)"],
         ["2019–2024", "B.Sc. (Engg.) in Water Resources Engineering", "Bangladesh University of Engineering and Technology (BUET)"]
       ],
-      researchInterests: "Climate data analysis, hydrologic and hydrodynamic analysis, and geospatial analysis."
+      researchInterests: "Climate data analysis, hydrologic and hydrodynamic modeling, and geospatial analysis."
     };
 
     if (!members.some(m => m.email === profile.email || m.name === profile.name)) {
